@@ -1,5 +1,4 @@
-# Primer entregable
- # Justificación de la estructura de carpetas
+# Justificación de la estructura de carpetas
 
 El proyecto está organizado como un **monolito modular por dominio (apps de Django)**, y dentro de cada app se aplica una ''separación por capas'' inspirada en Clean Architecture / arquitectura hexagonal ligera. El objetivo es que cada componente tenga una única responsabilidad y que las reglas de negocio no queden atadas ni a Django ni a HTTP.
 ```
