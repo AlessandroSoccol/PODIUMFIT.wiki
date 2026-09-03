@@ -73,3 +73,8 @@ Aunque hoy PodiumFit se consume principalmente vía vistas basadas en templates 
 - **Autenticación centralizada y reemplazable.** `Cuentas` usa el sistema de autenticación estándar de Django (`authenticate`/`login`/`logout` sobre el modelo `User`). Para exponerse detrás de un Gateway, este mecanismo de sesión puede convivir con o migrarse a autenticación por token/JWT (soportado nativamente por DRF) sin afectar `Reservas` ni `Notificaciones`, que solo dependen de `request.user`.
 
 **Visión de escalabilidad:** en un escenario con más tráfico, el Gateway podría enrutar `/cuentas/*` a un servicio de identidad, `/reservas/*` a un servicio de disponibilidad (el más sensible a concurrencia, por la regla de bloqueo global) y `/notificaciones/*` a un servicio de mensajería, cada uno escalando de forma independiente. La separación actual en apps con límites de dominio claros y comunicación por interfaces (Factories/Services) es precisamente lo que hace viable esa partición sin una reescritura completa del sistema.
+
+
+# Diagramas
+## Diagrama 1
+<img width="1600" height="807" alt="WhatsApp Image 2026-09-03 at 4 58 07 PM" src="https://github.com/user-attachments/assets/df3c14e8-9023-4e8f-9a16-6a82305846c8" />
