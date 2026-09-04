@@ -76,4 +76,4 @@ Aunque hoy PodiumFit se consume principalmente vía vistas basadas en templates 
 
 
 # Diagrama
-<img width="1600" height="807" alt="WhatsApp Image 2026-09-03 at 4 58 07 PM" src="https://github.com/user-attachments/assets/df3c14e8-9023-4e8f-9a16-6a82305846c8" />
+<img width="1000" height="350" alt="WhatsApp Image 2026-09-03 at 4 58 07 PM" src="https://github.com/user-attachments/assets/df3c14e8-9023-4e8f-9a16-6a82305846c8" />
