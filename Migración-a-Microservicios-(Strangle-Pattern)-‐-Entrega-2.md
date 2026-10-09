@@ -2,8 +2,6 @@
 
 ## Matriz de Desición
 
-# MATRIZ DE DECISIÓN
-
 |                  | Peso | Cuenta: Puntaje | Cuenta: Peso | Notificadores: Puntaje | Notificadores: Peso | Reserva: Puntaje | Reserva: Peso |
 |------------------|-----:|----------------:|-------------:|-----------------------:|--------------------:|-----------------:|-------------:|
 | Frecuencia de Cambio     | 4    | 2               | 8            | 4                      | 16                  | 8                | 32           |
