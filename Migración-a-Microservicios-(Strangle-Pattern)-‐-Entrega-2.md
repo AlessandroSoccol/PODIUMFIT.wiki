@@ -27,7 +27,7 @@ Fluho de una peticion de login:
 
 Separación técnica
 
-### 4.1 Microservicio Flask (`cuentas_service/`)
+### Microservicio Flask (`cuentas_service/`)
 
 El servicio replica las mismas capas que tenía la app Django original:
 
@@ -53,7 +53,7 @@ Todos los endpoints reciben y responden **JSON** y están publicados detrás de 
 | `POST` | `/api/v2/cuentas/logout` | Stateless: el cliente descarta el token | 200 |
 | `GET` | `/api/v2/cuentas/perfil` | Datos del usuario (header `Authorization: Bearer <token>`) | 200, 401 |
 
-### 4.2 Contenedorización (Docker)
+### Contenedorización (Docker)
 
 **`cuentas_service/Dockerfile`** (independiente del Dockerfile de Django):
 
@@ -72,7 +72,7 @@ Todos los endpoints reciben y responden **JSON** y están publicados detrás de 
 
 Ni Django ni Flask se exponen directamente al exterior: **todo el tráfico entra por Nginx**. Ambos servicios montan el mismo volumen (`./:/data`) para compartir `db.sqlite3`.
 
-### 4.3 Orquestación del tráfico (Nginx)
+###  Orquestación del tráfico (Nginx)
 
 ```nginx
 upstream django_backend {
@@ -111,7 +111,7 @@ server {
 
 > **Detalle clave:** el `/` final en `proxy_pass http://cuentas_backend/;` hace que Nginx **elimine el prefijo** `/api/v2/cuentas/` antes de reenviar. Por eso Flask define rutas simples (`/login`, `/registro`, `/perfil`) y no necesita conocer su prefijo público.
 
-### 4.4 Compatibilidad con el monolito
+###  Compatibilidad con el monolito
 
 Para que la migración sea transparente, Flask y Django **comparten la tabla `auth_user`** y el mismo algoritmo de hash:
 
@@ -121,7 +121,7 @@ Para que la migración sea transparente, Flask y Django **comparten la tabla `au
 
 ---
 
-## 5. Impacto esperado
+##  Impacto esperado
 
 | Aspecto | Impacto |
 |---|---|
