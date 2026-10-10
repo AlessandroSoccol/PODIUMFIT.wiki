@@ -11,4 +11,16 @@
 
 Para elegir que proceso íbamos a trabajar en este proyecto decidimos otorgar un peso base a cada una de las categorías en las que calificaríamos cada modulo, así resaltando las que consideramos mas urgentes para el funcionamiento del programa, posterior a esto cada una de los módulos fue calificado con una puntuación del 1 al 10 en base a cada categoría y el resultado de la multiplicación con el peso que le habíamos dado a esa tarea quedaría guardada en la columna de "Peso" y al final se sumarían estos pesos para determinar su urgencia, aquel que sacara una menor puntuación seria la elegida a migrar a microservicio.
 
+
+
+Diagramas:
+
+Antes:
+<img width="1002" height="217" alt="image" src="https://github.com/user-attachments/assets/f05e48fb-5702-4c21-91ff-178b5f4c72c6" />
+
+
+
+
+
+
 Asi de este modo determinamos que **Cuenta** seria la opción mas acertada para realizar la migración, debido a su peso e importancia actual dentro del sistema y su necesidad de cambios estructurales en su funcionamiento, por lo que aprovechariamos para realizar estos cambios y gestionar su alto flujo dentro del proyecto actual.
