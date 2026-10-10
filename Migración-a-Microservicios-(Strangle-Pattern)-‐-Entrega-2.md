@@ -25,6 +25,34 @@ Despues(Strangler Pattern)
 Fluho de una peticion de login:
 <img width="992" height="568" alt="image" src="https://github.com/user-attachments/assets/a4444f9c-35e0-4d4d-b3af-086b7f8dae6a" />
 
+Separación técnica
+
+### 4.1 Microservicio Flask (`cuentas_service/`)
+
+El servicio replica las mismas capas que tenía la app Django original:
+
+| Capa | Archivo | Responsabilidad |
+|---|---|---|
+| Rutas / HTTP | `app.py` | Orquesta: valida entrada, delega al servicio y serializa a JSON |
+| Validación | `validators.py` | Reglas equivalentes a los serializers de Django (correo institucional, contraseña ≥ 8, coincidencia) |
+| Negocio | `service.py` | `AutenticacionService`: registro, autenticación, emisión y verificación de JWT |
+| Datos | `repository.py` | Acceso a la tabla `auth_user` |
+| Seguridad | `security.py` | Hashing PBKDF2-SHA256 compatible con el de Django |
+| Errores | `errors.py` | Jerarquía de errores de dominio → respuestas JSON |
+| Configuración | `config.py` | Variables de entorno |
+
+#### Endpoints
+
+Todos los endpoints reciben y responden **JSON** y están publicados detrás de Nginx en `/api/v2/cuentas/`.
+
+| Método | Ruta pública | Descripción | Códigos |
+|---|---|---|---|
+| `GET` | `/api/v2/cuentas/health` | Healthcheck | 200 |
+| `POST` | `/api/v2/cuentas/registro` | Crea la cuenta y devuelve usuario + token | 201, 400, 409 |
+| `POST` | `/api/v2/cuentas/login` | Autentica y devuelve usuario + token | 200, 400, 401 |
+| `POST` | `/api/v2/cuentas/logout` | Stateless: el cliente descarta el token | 200 |
+| `GET` | `/api/v2/cuentas/perfil` | Datos del usuario (header `Authorization: Bearer <token>`) | 200, 401 |
+
 
 
 
